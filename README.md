@@ -1,10 +1,47 @@
-# 风林八字排盘 Fenglin BaZi
+# Fenglin BaZi 风林八字排盘
+
+An Obsidian plugin for Chinese BaZi (Four Pillars of Destiny) charts. Enter a Gregorian or Chinese lunar birth date — or just the four pillars — and get the natal chart, the age at which the luck pillars start, the ten-year luck pillars and the annual pillars. Works offline, on desktop and mobile. The interface is in Chinese.
+
+## Features
+
+- Chart from a Gregorian date, a Chinese lunar date (leap months supported) or the four pillars directly.
+- Year pillar changes at Lichun and month pillars at the solar terms, both to the minute.
+- Optional true solar time (by longitude) and China daylight saving time (1986–1991).
+- If the computed pillars are wrong, correct them by hand; if you only know the pillars, the plugin lists matching birth dates to choose from.
+- The natal chart is inserted as a plain Markdown callout, readable even without the plugin.
+
+## Installation
+
+1. In Obsidian, open **Settings → Community plugins** and turn off Restricted mode.
+2. Click **Browse**, search for **Fenglin BaZi**, then click **Install** and **Enable**.
+
+Manual install: download `main.js`, `manifest.json` and `styles.css` from the latest [release](https://github.com/shen5a2/fenglin-bazi/releases) into `<your vault>/.obsidian/plugins/fenglin-bazi/`, reload Obsidian and enable the plugin.
+
+## Usage
+
+- Open the command palette (Ctrl/Cmd+P) and run **插入命盘** (Insert chart), or click the scroll icon in the left ribbon. Choose Gregorian / lunar / pillars, fill in the birth date, time and sex, then click 插入 (Insert).
+- Or write a code block by hand:
+
+````
+```bazi
+公历 1990-10-15 14:30 男
+```
+````
+
+`公历` = Gregorian date, `农历` = lunar date, `男` / `女` = male / female. The "改四柱" button on a chart lets you edit the pillars; changes are written back to the note.
+
+---
+
+# 中文说明
 
 在 Obsidian 笔记里排八字：按**公历、农历或四柱**排出原局、起运岁数、交运日期、大运和流年。排错了可以人工改四柱；只有四柱时，能列出符合的出生日期供选择。电脑和手机都能用，不联网。
 
-在 Obsidian 的第三方插件市场里搜 **Fenglin BaZi**（市场只收英文名）。
+## 安装
 
-*An Obsidian plugin for Chinese BaZi (Four Pillars) charts: enter a solar or lunar birth date — or just the four pillars — and get the natal chart, start age, luck pillars and annual pillars. Works offline, on desktop and mobile. UI is in Chinese.*
+1. Obsidian「设置 → 第三方插件」，关掉「安全模式（限制模式）」。
+2. 点「浏览」，搜 **Fenglin BaZi**（市场只收英文名），安装后启用。
+
+手动安装：从 [Release](https://github.com/shen5a2/fenglin-bazi/releases) 下载 `main.js`、`manifest.json`、`styles.css`，放进 `库/.obsidian/plugins/fenglin-bazi/`，重新加载 Obsidian 后启用。
 
 ## 插入命盘
 
@@ -61,4 +98,4 @@
 
 ## 开发
 
-源码在 `src/`（`bazi.js` 排盘画盘，`plugin.js` 插件外壳，`lunar.js` 历法库），`node build.mjs` 生成 `main.js`。推一个和 `manifest.json` 版本号相同的标签（如 `1.2.0`），GitHub Actions 会自动建 Release 并附上 `main.js`、`manifest.json`、`styles.css`。
+源码在 `src/`（`bazi.js` 排盘画盘，`plugin.js` 插件外壳，`lunar.js` 历法库），`node build.mjs` 生成 `main.js`。推一个和 `manifest.json` 版本号相同的带说明标签（如 `git tag -a 1.2.2 -m "更新说明"`），GitHub Actions 会自动建 Release，写上说明，附上 `main.js`、`manifest.json`、`styles.css` 并加来源证明。

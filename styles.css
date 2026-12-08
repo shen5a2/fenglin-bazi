@@ -1,0 +1,97 @@
+/* 命盘框（```bazi 代码块）。用 Obsidian 的主题变量，网页里没有这些变量时用后面的默认值 */
+.mp { --mp-line: var(--background-modifier-border, #e3e3e3); --mp-muted: var(--text-muted, #8a8a8a); --mp-faint: var(--text-faint, #b0b0b0);
+  --mp-bg: var(--background-secondary, #f7f6f3); --mp-hit: rgba(255, 208, 0, .38);
+  border: 1px solid var(--mp-line); border-radius: 8px; padding: 10px 12px 8px; margin: .6em 0 1em; background: var(--background-primary, #fff); font-size: 15px; line-height: 1.4; }
+.mp .mu { color: #2f9e55; } .mp .huo { color: #e0453a; } .mp .tu { color: #a0712f; } .mp .jin { color: #c99a12; } .mp .shui { color: #2f7fd6; }
+
+/* 原局 */
+.mp-yj { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 520px; margin: 0 auto; text-align: center; }
+.mp-h { font-size: 13px; color: var(--mp-muted); }
+.mp-h small { display: block; font-size: 11px; color: var(--mp-faint); }
+.mp-day .mp-h { color: #d0453a; }
+.mp-g, .mp-z { display: flex; justify-content: center; align-items: flex-start; gap: 2px; margin-top: 2px; }
+.mp-g b, .mp-z b { font-size: 46px; line-height: 1.1; font-weight: 500; font-family: "Songti SC", "STSong", "PingFang SC", serif; }
+.mp-g sup { font-size: 14px; margin-top: 6px; }
+.mp-sex { font-size: 11px; color: #fff; border-radius: 3px; padding: 0 3px; margin-top: 8px; line-height: 1.5; }
+.mp-sex.f { background: #e0559a; } .mp-sex.m { background: #3b82d6; }
+.mp-cg { display: flex; flex-direction: column; font-size: 14px; line-height: 1.15; margin-top: 6px; }
+.mp-cg i { font-style: normal; }
+.mp-x { font-size: 12px; color: var(--mp-muted); margin-top: 2px; }
+.mp-x em { font-style: normal; font-size: 11px; margin-left: 4px; padding: 0 3px; border-radius: 3px; background: var(--mp-bg); color: var(--mp-muted); border: 1px solid var(--mp-line); }
+
+/* 大运流年 */
+.mp-dy { margin-top: 8px; border-top: 1px solid var(--mp-line); padding-top: 6px; }
+.mp-dy > summary, .mp-fold > summary { cursor: pointer; font-size: 13px; color: var(--mp-muted); user-select: none; }
+.mp-fold > summary { font-size: 14px; color: var(--text-normal, #333); }
+.mp-fold[open] > summary { margin-bottom: 6px; }
+.mp-scroll { overflow-x: auto; }
+.mp-dy table { border-collapse: collapse; width: 100%; margin: 6px 0 2px; table-layout: fixed; min-width: 560px; }
+.mp-dy th, .mp-dy td { border: 0; border-right: 1px solid var(--mp-line); padding: 1px 2px; text-align: center; background: none; font-weight: normal; }
+.mp-dy th { width: 3.2em; color: var(--mp-muted); font-size: 12px; border-right: 1px solid var(--mp-line); }
+.mp-dy tr.mp-s td { font-size: 12.5px; color: var(--text-normal, #333); }
+.mp-dy tr.mp-big td { font-size: 20px; padding: 4px 2px; border-top: 1px solid var(--mp-line); border-bottom: 1px solid var(--mp-line); font-family: "Songti SC", "STSong", serif; }
+.mp-dy tr.mp-big th { border-top: 1px solid var(--mp-line); border-bottom: 1px solid var(--mp-line); }
+.mp-dy tr.mp-ln td { font-size: 16px; line-height: 1.55; font-family: "Songti SC", "STSong", serif; }
+.mp-dy td.mp-hit { background: var(--mp-hit); border-radius: 3px; }
+.mp-note { font-size: 12px; color: var(--mp-muted); margin: 4px 0 2px; }
+.mp-foot { font-size: 12px; margin-top: 6px; text-align: right; }
+.mp-err { color: #c33; font-size: 13px; }
+.mp-err pre { color: var(--mp-muted); margin: 4px 0 0; }
+
+/* 出生时间、提示、推日期 */
+.mp-info { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--mp-muted); margin: 0 0 6px; }
+.mp-info > span { flex: 1; }
+.mp-btn { font-size: 12px; padding: 1px 8px; border: 1px solid var(--mp-line); border-radius: 4px; background: var(--mp-bg); color: var(--text-normal, #333); cursor: pointer; box-shadow: none; height: auto; }
+.mp-warn { font-size: 12.5px; color: #b5651d; background: rgba(240, 160, 60, .12); border-radius: 4px; padding: 2px 8px; margin: 0 0 6px; }
+.mp-dy td.mp-now { box-shadow: inset 0 0 0 2px rgba(208, 69, 58, .55); border-radius: 3px; }
+.mp-cand { margin-top: 8px; border-top: 1px solid var(--mp-line); padding-top: 6px; font-size: 13px; }
+.mp-cand > summary { cursor: pointer; color: var(--mp-muted); }
+.mp-cand a, .mp-cand span { display: inline-block; margin: 4px 10px 0 0; }
+.mp-cand a { cursor: pointer; color: var(--text-accent, #2f7fd6); }
+
+/* 插入命盘 / 改四柱 对话框（Obsidian） */
+.mp-modal .mp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.mp-modal .mp-row > label { min-width: 4.5em; color: var(--text-muted); font-size: 13px; }
+.mp-modal .mp-seg button { margin-right: 4px; }
+.mp-modal .mp-seg button.on { background: var(--interactive-accent); color: var(--text-on-accent); }
+.mp-modal .mp-pls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.mp-modal .mp-pls div { text-align: center; font-size: 12px; color: var(--text-muted); }
+.mp-modal .mp-pls select { width: 100%; font-size: 18px; text-align-last: center; }
+.mp-modal .mp-pls select.mu { color: #2f9e55; } .mp-modal .mp-pls select.huo { color: #e0453a; } .mp-modal .mp-pls select.tu { color: #a0712f; }
+.mp-modal .mp-pls select.jin { color: #c99a12; } .mp-modal .mp-pls select.shui { color: #2f7fd6; }
+.mp-modal .mp-tip { font-size: 12px; color: var(--text-muted); }
+.mp-modal .mp-tip.changed { color: #b5651d; }
+.mp-modal .mp-prev { max-height: 46vh; overflow: auto; margin-top: 8px; }
+.mp-modal .mp-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+.mp-modal details summary { cursor: pointer; color: var(--text-muted); font-size: 13px; }
+
+/* 挡住笔记版式（biji.css）给普通表格加的表头底色、格线、隔行底色 */
+.markdown-rendered .mp-dy table { margin: 6px 0 2px; font-size: inherit; }
+.markdown-rendered .mp-dy th, .markdown-rendered .mp-dy td {
+  padding: 1px 2px !important; background: none !important; border: 0 !important; border-right: 1px solid var(--mp-line) !important; }
+.markdown-rendered .mp-dy th { color: var(--mp-muted) !important; font-weight: normal !important; font-size: 12px; white-space: nowrap; }
+.markdown-rendered .mp-dy tr.mp-big td, .markdown-rendered .mp-dy tr.mp-big th { border-top: 1px solid var(--mp-line) !important; border-bottom: 1px solid var(--mp-line) !important; padding: 4px 2px !important; }
+.markdown-rendered .mp-dy td.mp-hit { background: var(--mp-hit) !important; }
+.mp-modal .mp-w7 { width: 7em; } .mp-modal .mp-w12 { width: 12em; } .mp-modal .mp-grow { flex: 1; }
+
+/* ── > [!bazi] 原局框（插件自带，不靠 CSS 片段也有样子） ── */
+.callout[data-callout="bazi"] {
+  --callout-color: 176, 122, 42;
+  --callout-icon: lucide-scroll-text;
+  background-color: rgba(176, 122, 42, 0.07);
+  border: 1px solid rgba(176, 122, 42, 0.3);
+  border-left: 5px solid rgb(176, 122, 42);
+  border-radius: 6px;
+}
+.callout[data-callout="bazi"] table { margin: 0.2em auto 0.4em; border-collapse: collapse; width: auto; }
+.callout[data-callout="bazi"] th,
+.callout[data-callout="bazi"] td,
+.callout[data-callout="bazi"] tr { border: 0 !important; background: none !important; text-align: center; padding: 0 22px; }
+.callout[data-callout="bazi"] th { font-size: 0.75em; font-weight: normal; color: var(--text-muted); }
+.callout[data-callout="bazi"] tbody tr:nth-child(1) td,
+.callout[data-callout="bazi"] tbody tr:nth-child(2) td {
+  font-size: 2em; line-height: 1.2; font-family: "Songti SC", "STSong", serif;
+}
+.callout[data-callout="bazi"] tbody tr:nth-child(3) td { font-size: 0.85em; letter-spacing: 0.2em; color: var(--text-muted); padding-top: 2px; }
+.callout[data-callout="bazi"] .mu { color: #2f9e55; } .callout[data-callout="bazi"] .huo { color: #e0453a; } .callout[data-callout="bazi"] .tu { color: #a0712f; }
+.callout[data-callout="bazi"] .jin { color: #c99a12; } .callout[data-callout="bazi"] .shui { color: #2f7fd6; }

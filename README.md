@@ -2,6 +2,10 @@
 
 An Obsidian plugin for Chinese BaZi (Four Pillars of Destiny) charts. Enter a Gregorian or Chinese lunar birth date — or just the four pillars — and get the natal chart, the age at which the luck pillars start, the ten-year luck pillars and the annual pillars. Works offline, on desktop and mobile. The interface is in Chinese.
 
+![Natal chart with luck and annual pillars](https://raw.githubusercontent.com/shen5a2/fenglin-bazi/main/screenshots/1-chart.png)
+![Insert dialog](https://raw.githubusercontent.com/shen5a2/fenglin-bazi/main/screenshots/2-insert.png)
+![Matching birth dates from four pillars](https://raw.githubusercontent.com/shen5a2/fenglin-bazi/main/screenshots/3-pillars.png)
+
 ## Features
 
 - Chart from a Gregorian date, a Chinese lunar date (leap months supported) or the four pillars directly.

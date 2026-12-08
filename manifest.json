@@ -1,7 +1,7 @@
 {
   "id": "fenglin-bazi",
   "name": "Fenglin BaZi",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "minAppVersion": "1.5.7",
   "description": "Chinese BaZi (Four Pillars) charts from a solar or lunar birth date, or from the pillars themselves, with start age, luck pillars and annual pillars.",
   "author": "风林",

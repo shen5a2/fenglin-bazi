@@ -65,13 +65,14 @@
 .mp-modal .mp-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
 .mp-modal details summary { cursor: pointer; color: var(--text-muted); font-size: 13px; }
 
-/* 挡住笔记版式（biji.css）给普通表格加的表头底色、格线、隔行底色 */
+/* 压过主题给普通表格加的表头底色、格线、隔行底色：靠更具体的选择器压过 */
 .markdown-rendered .mp-dy table { margin: 6px 0 2px; font-size: inherit; }
-.markdown-rendered .mp-dy th, .markdown-rendered .mp-dy td {
-  padding: 1px 2px !important; background: none !important; border: 0 !important; border-right: 1px solid var(--mp-line) !important; }
-.markdown-rendered .mp-dy th { color: var(--mp-muted) !important; font-weight: normal !important; font-size: 12px; white-space: nowrap; }
-.markdown-rendered .mp-dy tr.mp-big td, .markdown-rendered .mp-dy tr.mp-big th { border-top: 1px solid var(--mp-line) !important; border-bottom: 1px solid var(--mp-line) !important; padding: 4px 2px !important; }
-.markdown-rendered .mp-dy td.mp-hit { background: var(--mp-hit) !important; }
+.markdown-rendered .mp-dy tbody tr > th, .markdown-rendered .mp-dy tbody tr > td {
+  padding: 1px 2px; background: none; border: 0; border-right: 1px solid var(--mp-line); }
+.markdown-rendered .mp-dy tbody tr > th { color: var(--mp-muted); font-weight: normal; font-size: 12px; white-space: nowrap; }
+.markdown-rendered .mp-dy tbody tr.mp-big > td, .markdown-rendered .mp-dy tbody tr.mp-big > th {
+  border-top: 1px solid var(--mp-line); border-bottom: 1px solid var(--mp-line); padding: 4px 2px; }
+.markdown-rendered .mp-dy tbody tr > td.mp-hit { background: var(--mp-hit); }
 .mp-modal .mp-w7 { width: 7em; } .mp-modal .mp-w12 { width: 12em; } .mp-modal .mp-grow { flex: 1; }
 
 /* ── > [!bazi] 原局框（插件自带，不靠 CSS 片段也有样子） ── */
@@ -84,9 +85,9 @@
   border-radius: 6px;
 }
 .callout[data-callout="bazi"] table { margin: 0.2em auto 0.4em; border-collapse: collapse; width: auto; }
-.callout[data-callout="bazi"] th,
-.callout[data-callout="bazi"] td,
-.callout[data-callout="bazi"] tr { border: 0 !important; background: none !important; text-align: center; padding: 0 22px; }
+.callout[data-callout="bazi"] table tr,
+.callout[data-callout="bazi"] table tr > th,
+.callout[data-callout="bazi"] table tr > td { border: 0; background: none; text-align: center; padding: 0 22px; }
 .callout[data-callout="bazi"] th { font-size: 0.75em; font-weight: normal; color: var(--text-muted); }
 .callout[data-callout="bazi"] tbody tr:nth-child(1) td,
 .callout[data-callout="bazi"] tbody tr:nth-child(2) td {

@@ -1,4 +1,4 @@
-/* Obsidian 插件「风林八字排盘」（id: mingpan）的外壳：代码块渲染、插入命盘、改四柱、设置。
+/* Obsidian 插件「风林八字排盘」（市场名 Fenglin BaZi，id: fenglin-bazi）的外壳：代码块渲染、插入命盘、改四柱、设置。
    build_plugin.py 把 lunar.js（历法库）、mingpan.js（排盘和画盘）和这个文件拼成 main.js。
    这里能用的：Mingpan（mingpan.js 的接口）、obsidian 模块。 */
 const { Plugin, Modal, Notice, PluginSettingTab, Setting, MarkdownView } = require('obsidian');

@@ -2,6 +2,8 @@
 
 在 Obsidian 笔记里排八字：按**公历、农历或四柱**排出原局、起运岁数、交运日期、大运和流年。排错了可以人工改四柱；只有四柱时，能列出符合的出生日期供选择。电脑和手机都能用，不联网。
 
+在 Obsidian 的第三方插件市场里搜 **Fenglin BaZi**（市场只收英文名）。
+
 *An Obsidian plugin for Chinese BaZi (Four Pillars) charts: enter a solar or lunar birth date — or just the four pillars — and get the natal chart, start age, luck pillars and annual pillars. Works offline, on desktop and mobile. UI is in Chinese.*
 
 ## 插入命盘

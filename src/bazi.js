@@ -196,7 +196,12 @@
       const b = pick(/生年\s*(\d{4})/), s = pick(/起运\s*(\d{4})/), a = pick(/起运\s*(\d{1,2})\s*岁/);
       if (b && s) { o.born = +b[1]; o.start = +s[1]; }
       else if (b && a) { o.born = +b[1]; o.start = o.born + Math.max(+a[1], 1) - 1; }   // 起运 7岁 = 虚岁 7 岁
-      if (!o.born) o.cands = candidates(o.pl, opt.zi, opt.base);
+      if (!o.born) {
+        o.cands = candidates(o.pl, opt.zi, opt.base);
+        o.candBase = opt.base;
+        // 起始年以来没有这一天：多半是更早出生的人（老资料常见），往前推到 1600 年再找
+        if (o.cands && !o.cands.length && opt.base > 1600) { o.cands = candidates(o.pl, opt.zi, 1600); o.candBase = 1600; o.candOld = opt.base; }
+      }
     }
     if (!o.sex) { o.sex = '乾'; if (o.date || o.cands || o.born) o.warn.push('没写男女，大运按乾造（男）排'); }
     const k = pick(/^标出[ \t]*(.+)/); if (k) o.marks = k[1].split(/\s+/).filter(Boolean);
@@ -269,8 +274,11 @@
       const items = o.cands.length
         ? [...o.cands.map(c => opt.editable ? E('a', 'mp-add', `${c.slice(0, 10)} ${hourName(c.slice(11))}`, { 'data-line': `公历 ${c} ${sx}` }) : E('span', '', `${c.slice(0, 10)} ${hourName(c.slice(11))}`)),
           E('div', 'mp-note', (opt.editable ? '点一个日期，就在代码块里补上出生时间，排出起运和流年。' : '') + '时刻取时辰中点，起运可能差几天。')]
-        : [E('div', 'mp-note', '找不到：年月不合五虎遁或日时不合五鼠遁，四柱可能抄错了。')];
-      cand = E('details', 'mp-cand', [E('summary', '', `没写出生时间 · 符合这四柱的日期（${o.opt.base} 年以来 ${o.cands.length} 个）`), ...items]);
+        : [E('div', 'mp-note', !monthsOf(o.pl[0][0]).includes(o.pl[1]) ? '找不到：月柱不合五虎遁（年干定月干），四柱可能抄错了。'
+          : !hoursOf(o.pl[2][0]).includes(o.pl[3]) ? '找不到：时柱不合五鼠遁（日干定时干），四柱可能抄错了。'
+          : '1600 年以来没有这一天：年月日对不上，四柱可能抄错了。')];
+      const range = o.candOld ? `${o.candOld} 年以来没有；往前找，${o.candBase} 年以来 ${o.cands.length} 个` : `${o.candBase} 年以来 ${o.cands.length} 个`;
+      cand = E('details', 'mp-cand', [E('summary', '', `没写出生时间 · 符合这四柱的日期（${range}）`), ...items]);
     }
     const body = [info, ...warn, o.onlyYun ? null : yuanju(o), dayun(o), cand, link];
     if (!o.fold) return E('div', 'mp', body);
